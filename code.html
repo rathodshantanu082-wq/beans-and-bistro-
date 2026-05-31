@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Beans &amp; Bistro | Artisanal Coffee &amp; Heritage Dining</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "background": "#1d100c",
+                    "on-tertiary-container": "#4f3e00",
+                    "on-primary": "#3e2c28",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-secondary-fixed": "#1b1c1a",
+                    "on-secondary-container": "#b6b5b1",
+                    "outline": "#9b8e8b",
+                    "surface-bright": "#463530",
+                    "surface-tint": "#ddc0ba",
+                    "surface-variant": "#41312c",
+                    "tertiary-fixed": "#ffe088",
+                    "on-background": "#f7ddd5",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "secondary-container": "#474744",
+                    "primary": "#ddc0ba",
+                    "primary-fixed-dim": "#ddc0ba",
+                    "on-primary-fixed": "#271814",
+                    "secondary-fixed-dim": "#c8c6c3",
+                    "inverse-on-surface": "#3d2d28",
+                    "surface-container-high": "#362622",
+                    "on-error": "#690005",
+                    "secondary": "#c8c6c3",
+                    "surface-container": "#2a1c18",
+                    "on-secondary-fixed-variant": "#474744",
+                    "inverse-surface": "#f7ddd5",
+                    "on-primary-container": "#9a817b",
+                    "on-tertiary": "#3c2f00",
+                    "primary-fixed": "#fadcd5",
+                    "surface": "#1d100c",
+                    "on-tertiary-fixed": "#241a00",
+                    "surface-container-lowest": "#170b07",
+                    "surface-container-highest": "#41312c",
+                    "surface-dim": "#1d100c",
+                    "secondary-fixed": "#e4e2de",
+                    "inverse-primary": "#6f5954",
+                    "on-surface": "#f7ddd5",
+                    "tertiary-container": "#cca830",
+                    "on-error-container": "#ffdad6",
+                    "tertiary": "#e9c349",
+                    "muted-gold": "#D4AF37",
+                    "obsidian": "#2B1B17",
+                    "on-primary-fixed-variant": "#56423d",
+                    "on-secondary": "#30312e",
+                    "surface-container-low": "#261814",
+                    "primary-container": "#2b1b17",
+                    "on-surface-variant": "#d3c3c0",
+                    "outline-variant": "#4f4442"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Playfair Display"],
+                    "label-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Poppins", "Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Poppins", "Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(43, 27, 23, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(155, 142, 139, 0.2);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        body {
+            background-color: #1d100c;
+            color: #f7ddd5;
+            overflow-x: hidden;
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 200px;
+            gap: 16px;
+        }
+        .masonry-item-tall { grid-row: span 2; }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-primary/70 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-primary">Beans &amp; Bistro</div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-colors" href="#">Our Story</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-colors" href="#menu">Menu</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-colors" href="#location">Location</a>
+<a class="font-label-md text-label-md text-on-primary/80 hover:text-on-primary transition-colors" href="#reservations">Reservations</a>
+</div>
+<button class="bg-tertiary text-on-tertiary px-6 py-2 rounded-full font-label-md text-label-md hover:scale-95 active:scale-90 transition-transform shadow-md">Order Now</button>
+</div>
+</nav>
+<!-- 1. Hero Section -->
+<section class="relative h-screen w-full flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-depth-of-field close-up of a professional espresso machine brewing a rich, dark coffee into a white ceramic cup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsbAxkbN0yGPu5-nTksLRl_c1L6Ggynvb9KXpPwE4KGGyKjz5EUiYZRDP0BHlvwl9M215qZwoyLBMFXxFli4f6xQdft4LkU94D0gnh_goSAgMl6LQIemzot3ZOCz62lKSNeJeGONni_o6fE9APbn4ld3OguspLsOBo_nxTHtqQ-V_gAjNtjd6hCcesIHzE9cdSDoPhJtBNxQqWnRwAAu3dG1IBGrkcvfoYd0atwZJ2AanDRvgPV-dKOfBboO6k1CSH12u7yishnVY"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-desktop max-w-4xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-6 leading-tight">
+                Crafted Coffee. <br/>
+<span class="text-tertiary">Gourmet Bites.</span> <br/>
+                Cozy Vibes.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                Experience the perfect blend of modern sophistication and heritage warmth. Your sanctuary for artisanal brews and curated culinary delights in the heart of the city.
+            </p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-tertiary text-on-tertiary px-8 py-4 rounded-full font-label-md text-label-md flex items-center gap-2 hover:shadow-[0_0_20px_rgba(233,195,73,0.4)] transition-all scale-100 active:scale-95" href="#menu">
+                    Explore Menu <span class="material-symbols-outlined">restaurant_menu</span>
+</a>
+<button class="bg-surface-container-highest/50 backdrop-blur-md border border-outline/30 text-on-surface px-8 py-4 rounded-full font-label-md text-label-md hover:bg-surface-container-highest transition-all scale-100 active:scale-95">
+                    Order Online
+                </button>
+</div>
+</div>
+</section>
+<!-- 2. About & Ambiance -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto grid md:grid-cols-2 gap-20 items-center">
+<div class="reveal">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-4 block">Our Atmosphere</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-8">A Sanctuary in Chhatrapati Sambhajinagar</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                Beans &amp; Bistro isn't just a café; it's a meticulously designed experience. Located in the bustling Matrix Business Center, we've created a transition space where the energy of the city meets the tranquility of a traditional European bistro.
+            </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                From our velvet-lined nooks perfect for focused remote work to our sun-drenched outdoor patio for family brunches, every corner tells a story of heritage and modern comfort.
+            </p>
+<div class="grid grid-cols-2 gap-8 pt-8 border-t border-outline-variant">
+<div>
+<div class="font-headline-md text-headline-md text-tertiary mb-1">50+</div>
+<div class="font-label-sm text-label-sm uppercase opacity-70">Artisanal Blends</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-tertiary mb-1">100%</div>
+<div class="font-label-sm text-label-sm uppercase opacity-70">Organic Sourcing</div>
+</div>
+</div>
+</div>
+<div class="masonry-grid reveal">
+<div class="rounded-lg overflow-hidden masonry-item-tall shadow-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" data-alt="Sophisticated indoor seating area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmVONzosHJ-gS8tEeVmhDtrJn9Tm3RprjbaE6VYez85Fghy4nD5v580rAhJ6_yMXDkc7fwcNXUd4u_ZXX74PCxYJLrgpsZcns9ownqzkbmtOVUtNwcPk13NXcXohjmiXU7ihNILlv75Nxntf6X5r6DgEvlIlNNOFAcMf2EgEQCXg47w3Bmek7dp30skhSvMbBuwxKjt0oVGFLYQTIt1--NT03S4hpithmJQHLCMK2pWqIt7uMRvmE19vc_Fh93NDKQzgeahEF8DvU"/>
+</div>
+<div class="rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" data-alt="Professionals working in cafe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzH0O5NGYH28lY4aTQWc-bPfCGCtpBmBp0ZtKeK0N129FgYvQBf2HwGtr-wgnuwyXsDbiztaD6eTaP-8Z3Nlm8s3N1zZIPOkjjBLsewauS8IvXV2Wn7B-2XOiOUCIP0haK3oX_A64vDlgUqn5T57M6dbZEtwKXOCC5kpmfDHDdGFBHY5pJ7JRh808YQbxdiDGAbqf6HS7jpwuAlO3Iu3MumY4kY1KSmm0lStC1G2n5d2gB7qLvLDPx0okw4yhYL_J4hF7QHysBEWw"/>
+</div>
+<div class="rounded-lg overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" data-alt="Outdoor patio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM01YOKdiIZcqTzcA0SIXfv5KudWgRKoaEUTdRGiirY-yKsjrWBJHRLc3IE5GsUXMi0m_FHkYH9b0FYt0WLd6PyIRMo06ss8jgJHRTXbRHKkm_uc91wqnenLvNfoesrYlefpsUL8Ax4clqdSsP8W3VNYT2ae6Hn2y89HOrR5Si_d5PcFryQ83n9j-uMhefCzR2l3KiCeKH3lNuw0Jgj6-hOtU-K16qGdbbnX_nkIk5gH6icVIJg3IxqQMBeJNLLBSodyf2286Pq98"/>
+</div>
+</div>
+</section>
+<!-- 3. Expanded Menu Section -->
+<section class="py-24 bg-surface-container-low" id="menu">
+<div class="px-margin-desktop max-w-container-max mx-auto text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">The Culinary Collection</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Discover our meticulously curated selection of artisanal delights, crafted for the discerning palate.
+            </p>
+</div>
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<!-- Tabs -->
+<div class="flex justify-center gap-4 mb-12 flex-wrap">
+<button class="px-8 py-3 rounded-full font-label-md text-label-md border-2 border-tertiary bg-tertiary text-on-tertiary transition-all" id="tab-coffee" onclick="switchTab('coffee')">Handcrafted Coffees</button>
+<button class="px-8 py-3 rounded-full font-label-md text-label-md border-2 border-outline/30 text-on-surface-variant hover:border-tertiary transition-all" id="tab-food" onclick="switchTab('food')">Gourmet Pizzas &amp; Footlongs</button>
+<button class="px-8 py-3 rounded-full font-label-md text-label-md border-2 border-outline/30 text-on-surface-variant hover:border-tertiary transition-all" id="tab-dessert" onclick="switchTab('dessert')">Artisanal Desserts</button>
+</div>
+<!-- Menu Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter reveal" id="menu-grid">
+<!-- Items injected by JS -->
+</div>
+</div>
+</section>
+<!-- 4. Reservations Section -->
+<section class="py-24 bg-obsidian relative overflow-hidden" id="reservations">
+<!-- Abstract background decoration -->
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-tertiary/5 to-transparent"></div>
+<div class="px-margin-desktop max-w-container-max mx-auto grid lg:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest mb-4 block">Reservations</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-6">Secure Your Table</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                    Avoid the wait and step straight into our cozy sanctuary. Whether you're looking for a quiet remote-work corner or a vibrant space for a family brunch, we've got you covered.
+                </p>
+<div class="flex flex-col gap-4 mb-10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">wifi</span>
+</div>
+<p class="font-body-md text-on-surface">Remote-work friendly with high-speed Wi-Fi.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">event_seat</span>
+</div>
+<p class="font-body-md text-on-surface">Quiet nooks and spacious group seating available.</p>
+</div>
+</div>
+</div>
+<div class="reveal">
+<div class="glass-card p-8 md:p-10 rounded-lg shadow-2xl">
+<h3 class="font-headline-md text-headline-md text-on-background mb-8 text-2xl text-center">Book Your Experience</h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-sm text-on-surface-variant uppercase">Full Name</label>
+<input class="w-full bg-surface-container-highest border-outline-variant text-on-surface rounded-full px-6 py-3 focus:ring-tertiary focus:border-tertiary" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-sm text-on-surface-variant uppercase">Contact Number</label>
+<input class="w-full bg-surface-container-highest border-outline-variant text-on-surface rounded-full px-6 py-3 focus:ring-tertiary focus:border-tertiary" placeholder="+91 00000 00000" type="tel"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-sm text-on-surface-variant uppercase">Date</label>
+<input class="w-full bg-surface-container-highest border-outline-variant text-on-surface rounded-full px-6 py-3 focus:ring-tertiary focus:border-tertiary" type="date"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-sm text-on-surface-variant uppercase">Time</label>
+<input class="w-full bg-surface-container-highest border-outline-variant text-on-surface rounded-full px-6 py-3 focus:ring-tertiary focus:border-tertiary" type="time"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-sm text-on-surface-variant uppercase">Guests</label>
+<select class="w-full bg-surface-container-highest border-outline-variant text-on-surface rounded-full px-6 py-3 focus:ring-tertiary focus:border-tertiary">
+<option>1 Guest</option>
+<option selected="">2 Guests</option>
+<option>4 Guests</option>
+<option>6+ Guests</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-muted-gold text-obsidian font-bold py-4 rounded-full hover:brightness-110 active:scale-[0.98] transition-all shadow-lg text-label-md uppercase tracking-widest mt-4" type="submit">
+                            Confirm Reservation
+                        </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Info Hub -->
+<section class="py-16 bg-surface-container-highest">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="flex gap-4 items-start p-4 reveal">
+<span class="material-symbols-outlined text-tertiary text-3xl">schedule</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-background mb-1">Timings</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Open Daily<br/>10:00 AM – 11:00 PM</p>
+</div>
+</div>
+<div class="flex gap-4 items-start p-4 reveal">
+<span class="material-symbols-outlined text-tertiary text-3xl">location_on</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-background mb-1">Location</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Shop 207, Matrix Center<br/>Darga Road, Sambhajinagar</p>
+</div>
+</div>
+<div class="flex gap-4 items-start p-4 reveal">
+<span class="material-symbols-outlined text-tertiary text-3xl">restaurant</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-background mb-1">Amenities</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Free Wi-Fi, Accessible,<br/>Digital Payments</p>
+</div>
+</div>
+<div class="flex gap-4 items-start p-4 reveal">
+<span class="material-symbols-outlined text-tertiary text-3xl">call</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-background mb-1">Contact</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">+91 95953 47557<br/>hello@beansbistro.com</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Footer & Maps -->
+<footer class="bg-surface-container-lowest pt-20 pb-12 rounded-t-lg border-t border-outline-variant" id="location">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter mb-20">
+<div class="md:col-span-4">
+<div class="font-headline-md text-headline-md text-primary mb-6">Beans &amp; Bistro</div>
+<p class="text-on-surface-variant mb-8 max-w-xs font-body-md">Artisanal coffee and gourmet bites served in a modern heritage setting. Join us for a unique culinary journey.</p>
+<div class="flex gap-4 mb-8">
+<a class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center hover:border-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+<a class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center hover:border-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">camera</span></a>
+<a class="w-10 h-10 rounded-full border border-outline/30 flex items-center justify-center hover:border-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">share</span></a>
+</div>
+<div class="flex flex-col gap-3">
+<button class="bg-red-600/10 border border-red-600/30 text-red-400 px-6 py-3 rounded-full text-sm font-bold flex items-center justify-center gap-2 hover:bg-red-600/20 transition-all">
+                        Order on Zomato
+                    </button>
+<button class="bg-orange-600/10 border border-orange-600/30 text-orange-400 px-6 py-3 rounded-full text-sm font-bold flex items-center justify-center gap-2 hover:bg-orange-600/20 transition-all">
+                        Order on Swiggy
+                    </button>
+</div>
+</div>
+<div class="md:col-span-8 h-80 rounded-lg overflow-hidden border border-outline/20">
+<div class="w-full h-full bg-surface-container-high relative flex items-center justify-center group">
+<img class="w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity" data-alt="Map location illustration" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-ouSyFEJKzjI3OUO6I_heBpCtM3Ok673FqWRAld5cjpqqY2iFR9wZMf9HUxWckUaylV_2xbi0KjUluNUstfEyK_usEAN8ZKgP8tv4GdD12l76j_kk4powOi5T9V7aT4AH7OAIFnrSlaMrE8UndjXW2-hAdR3fMYGtuBra9qaIXksPCgSU7iaFo84sJM-6YjQgOTJenjo-Qzfkpms3OD2JwycyReQCLGmqzobfgZSFLX5ydkrEugdE-nz6Kgl6enJd_3O01g61kL8"/>
+<div class="absolute glass-card px-6 py-4 rounded-lg flex flex-col items-center">
+<span class="material-symbols-outlined text-tertiary text-4xl mb-2" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<p class="font-label-md text-label-md text-on-surface">Find Us on Maps</p>
+<button class="mt-2 text-tertiary text-sm hover:underline">Get Directions</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-margin-desktop max-w-container-max mx-auto pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Beans &amp; Bistro. Artisanal Coffee &amp; Heritage Dining.</p>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Careers</a>
+</div>
+</div>
+</footer>
+<script>
+        const menuData = {
+            coffee: [
+                { name: "Signature Espresso", price: "₹210", tags: ["Chef's Special"], dietary: ["Vegetarian"], desc: "Rich, double-shot espresso with a golden hazelnut crema.", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04", prompt: "Rich espresso in matte black cup" },
+                { name: "Gold Dust Latte", price: "₹280", tags: [], dietary: ["Vegetarian"], desc: "Smooth steamed milk poured over signature roast, finished with edible gold dust.", img: "https://images.unsplash.com/photo-1541167760496-162955ed8521", prompt: "Latte with gold flakes" },
+                { name: "Cold Brew Tonic", price: "₹240", tags: [], dietary: ["Vegan"], desc: "Slow-steeped 18-hour cold brew paired with premium sparkling tonic.", img: "https://images.unsplash.com/photo-1517701550731-33100685955c", prompt: "Cold brew tonic" },
+                { name: "Hazelnut Flat White", price: "₹260", tags: ["Bestseller"], dietary: ["Vegetarian"], desc: "Velvety micro-foam integrated with rich hazelnut-infused espresso.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735", prompt: "Flat white on marble table" },
+                { name: "Saffron Affogato", price: "₹310", tags: ["Seasonal"], dietary: ["Vegetarian"], desc: "Artisanal vanilla bean gelato drowned in a shot of saffron-espresso.", img: "https://images.unsplash.com/photo-1594631252845-29fc4586d56c", prompt: "Affogato dessert shot" },
+                { name: "Nitrous Cold Brew", price: "₹290", tags: [], dietary: ["Vegan"], desc: "Velvety smooth cold brew infused with nitrogen for a stout-like creamy head.", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085", prompt: "Nitro cold brew in tall glass" }
+            ],
+            food: [
+                { name: "Truffle Mushroom Pizza", price: "₹390", tags: ["Chef's Special"], dietary: ["Vegetarian"], desc: "Stone-baked thin crust with wild mushrooms and truffle oil drizzle.", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591", prompt: "Truffle pizza close up" },
+                { name: "Avocado Sourdough", price: "₹320", tags: [], dietary: ["Vegan"], desc: "Toasted artisanal sourdough with smashed avocado and chili flakes.", img: "https://images.unsplash.com/photo-1525351484163-7529414344d8", prompt: "Avocado toast" },
+                { name: "Spicy Paneer Footlong", price: "₹280", tags: [], dietary: ["Vegetarian"], desc: "Peri-peri marinated paneer with fresh veggies in a toasted baguette.", img: "https://images.unsplash.com/photo-1550507992-eb63ffee0847", prompt: "Premium footlong sandwich" },
+                { name: "Mediterranean Hummus Wrap", price: "₹340", tags: ["New"], dietary: ["Vegan"], desc: "Creamy house-made hummus, roasted peppers, and olives in a spinach tortilla.", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd", prompt: "Vegan gourmet wrap" },
+                { name: "Garden Pesto Pizza", price: "₹370", tags: [], dietary: ["Vegetarian"], desc: "Basil pesto base, cherry tomatoes, and fresh buffalo mozzarella.", img: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e", prompt: "Pesto pizza" },
+                { name: "Cheese Blast Footlong", price: "₹310", tags: ["Crowd Favorite"], dietary: ["Vegetarian"], desc: "Four-cheese blend melted over herb-seasoned veggies in a sourdough roll.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af", prompt: "Cheesy footlong sub" }
+            ],
+            dessert: [
+                { name: "Tiramisu Sphere", price: "₹350", tags: ["Chef's Special"], dietary: ["Vegetarian"], desc: "Deconstructed tiramisu encased in a melting chocolate dome.", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9", prompt: "Gourmet tiramisu" },
+                { name: "Pistachio Baklava", price: "₹290", tags: [], dietary: ["Vegetarian"], desc: "Traditional layered pastry with crushed premium pistachios and honey.", img: "https://images.unsplash.com/photo-1519676867240-f03562e64548", prompt: "Artisanal baklava" },
+                { name: "Berry Cheesecake", price: "₹310", tags: [], dietary: ["Vegetarian"], desc: "New York style cheesecake with a tart mixed-berry compote.", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad", prompt: "Berry cheesecake" },
+                { name: "Dark Chocolate Fondant", price: "₹340", tags: ["Must Try"], dietary: ["Vegetarian"], desc: "Warm chocolate lava cake served with a scoop of Madagascan vanilla gelato.", img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb", prompt: "Chocolate lava cake" },
+                { name: "Matcha Panacotta", price: "₹320", tags: [], dietary: ["Vegetarian"], desc: "Creamy matcha-infused panna cotta with an almond crumble base.", img: "https://images.unsplash.com/photo-1543508911-309dcc4999f7", prompt: "Matcha panna cotta" },
+                { name: "Lemon Tart", price: "₹280", tags: [], dietary: ["Vegetarian"], desc: "Shortbread crust with zesty lemon curd and burnt meringue peaks.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13", prompt: "Lemon meringue tart" }
+            ]
+        };
+
+        function switchTab(category) {
+            const tabs = ['coffee', 'food', 'dessert'];
+            tabs.forEach(tab => {
+                const el = document.getElementById(`tab-${tab}`);
+                if (tab === category) {
+                    el.classList.add('bg-tertiary', 'text-on-tertiary', 'border-tertiary');
+                    el.classList.remove('border-outline/30', 'text-on-surface-variant');
+                } else {
+                    el.classList.remove('bg-tertiary', 'text-on-tertiary', 'border-tertiary');
+                    el.classList.add('border-outline/30', 'text-on-surface-variant');
+                }
+            });
+
+            renderMenu(category);
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+            
+            menuData[category].forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'surface-container-highest rounded-lg overflow-hidden group hover:border-tertiary border border-transparent transition-all duration-300 flex flex-col';
+                card.innerHTML = `
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="${item.img}" data-alt="${item.prompt}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 left-4 flex flex-col gap-2">
+                            ${item.tags.map(tag => `<span class="bg-tertiary text-on-tertiary text-[10px] uppercase font-bold px-3 py-1 rounded-full shadow-lg">${tag}</span>`).join('')}
+                            ${item.dietary.map(d => `<span class="bg-surface/80 backdrop-blur-md text-on-surface text-[10px] uppercase font-bold px-3 py-1 rounded-full border border-outline/30 shadow-lg">${d}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-headline-md text-headline-md text-on-background text-xl">${item.name}</h3>
+                            <span class="text-tertiary font-bold">${item.price}</span>
+                        </div>
+                        <p class="text-on-surface-variant text-sm mb-6 font-body-md">${item.desc}</p>
+                        <div class="mt-auto">
+                            <button class="w-full py-2 border border-outline/30 rounded-full text-sm font-bold text-on-surface hover:bg-tertiary hover:text-on-tertiary hover:border-tertiary transition-all active:scale-95 font-label-md">Add to Order</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Reveal logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Initial render
+        renderMenu('coffee');
+    </script>
+</body></html>
